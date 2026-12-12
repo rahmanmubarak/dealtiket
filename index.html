@@ -313,6 +313,7 @@
       <div>
         <span class="text-xs font-extrabold uppercase tracking-wider text-brand-orange">Curated Tour Packages</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Paket Tour & Land Tour Pilihan</h2>
+        <p class="text-sm text-slate-500 mt-1">Klik "Lihat Detail" untuk melihat fasilitas, itinerary, dan info lengkap setiap paket.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="filterTours('all', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-brand-blue text-white transition">Semua</button>
@@ -326,7 +327,7 @@
     <div id="tour-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </section>
 
-  <!-- Layanan Lainnya (Semua Kartu Interaktif & Bisa Diklik) -->
+  <!-- Layanan Lainnya -->
   <section id="layanan" class="bg-white border-y border-slate-200/80 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -458,6 +459,53 @@
     </div>
   </footer>
 
+  <!-- Modal Detail Lengkap Paket Tour -->
+  <div id="tour-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative h-56">
+        <img id="detail-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeTourDetail()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="detail-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold shadow"></span>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <h3 id="detail-title" class="text-xl font-extrabold text-slate-900"></h3>
+            <p id="detail-duration" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="sm:text-right">
+            <span class="text-[11px] text-slate-400 block">Estimasi Harga</span>
+            <span id="detail-price" class="text-xl font-extrabold text-brand-orange"></span>
+          </div>
+        </div>
+
+        <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h4 class="text-xs font-extrabold uppercase text-brand-blue mb-2.5"><i class="fa-solid fa-circle-check text-green-600 mr-1.5"></i>Fasilitas Termasuk</h4>
+            <ul id="detail-includes" class="space-y-1.5 text-xs text-slate-700"></ul>
+          </div>
+          <div class="p-4 rounded-xl bg-brand-light/60 border border-blue-100">
+            <h4 class="text-xs font-extrabold uppercase text-brand-dark mb-2.5"><i class="fa-solid fa-route text-brand-orange mr-1.5"></i>Highlight Itinerary</h4>
+            <ul id="detail-itinerary" class="space-y-1.5 text-xs text-slate-700"></ul>
+          </div>
+        </div>
+
+        <div id="detail-note-box" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900"></div>
+
+        <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+          <button onclick="closeTourDetail()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition">Tutup</button>
+          <button id="detail-book-btn" class="px-6 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold shadow-md transition flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-sm"></i> Pesan Paket Ini
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Pemesanan & Detail Layanan -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
@@ -520,46 +568,216 @@
     const WA_NUMBER = "62088210029657";
 
     const tours = [
-      { title: "4D3N Bangkok - Pattaya Land Tour", cat: "open", badge: "Open Trip", price: "Rp 3.490.000", desc: "Termasuk hotel bintang 3, makan sesuai jadwal, transportasi wisata AC, tiket masuk objek wisata & tour guide berbahasa Indonesia.", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" },
-      { title: "5D4N Vietnam Hanoi - Ha Long Bay", cat: "private", badge: "Private Tour", price: "Rp 5.850.000", desc: "Day cruise Ha Long Bay, eksplorasi Old Quarter Hanoi, private transport & jadwal fleksibel untuk keluarga maupun rombongan kecil.", img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" },
-      { title: "5D4N Hong Kong - Macau - Shenzhen", cat: "open", badge: "Open Trip", price: "Rp 7.200.000", desc: "Kunjungi Victoria Peak, Disneyland (opsional), Ruins of St. Paul Macau & wisata belanja di Shenzhen.", img: "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80" },
-      { title: "3D2N Eksplorasi Brunei Darussalam", cat: "private", badge: "Private Tour", price: "Rp 3.950.000", desc: "Wisata halal ramah keluarga mengunjungi Masjid Omar Ali Saifuddien, Jame' Asr Hassanil Bolkiah & Kampung Ayer.", img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" },
-      { title: "4D3N Corporate Gathering Bali / Bandung", cat: "corporate", badge: "Corporate", price: "Rp 2.750.000", desc: "Paket outing perusahaan lengkap dengan hotel, gala dinner, fun team building, dokumentasi & bus pariwisata.", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" },
-      { title: "7D6N Luxury Australia & New Zealand", cat: "luxury", badge: "Luxury Trip", price: "Rp 24.500.000", desc: "Akomodasi hotel bintang 5, penerbangan full-service & itinerary eksklusif Sydney Opera House hingga Queenstown.", img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80" }
+      {
+        title: "4D3N Bangkok - Pattaya Land Tour",
+        cat: "open",
+        badge: "Open Trip",
+        duration: "4 Hari 3 Malam • Land Tour Thailand",
+        price: "Rp 3.490.000",
+        desc: "Paket land tour populer ke Thailand dengan rute Bangkok dan Pattaya. Cocok untuk traveler yang ingin pengalaman lengkap dengan jadwal terstruktur.",
+        img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Akomodasi hotel bintang 3 (sekamar berdua)",
+          "Makan sesuai program (sarapan, makan siang, makan malam)",
+          "Transportasi wisata AC selama tour",
+          "Tiket masuk objek wisata sesuai jadwal",
+          "Tour guide berbahasa Indonesia"
+        ],
+        itinerary: [
+          "Hari 1: Tiba di Bangkok, transfer menuju Pattaya & wisata sore",
+          "Hari 2: Nong Nooch / Pantai Pattaya & pertunjukan budaya",
+          "Hari 3: Kembali ke Bangkok, Chao Phraya & pusat perbelanjaan",
+          "Hari 4: Wisata belanja terakhir & pengantaran ke bandara"
+        ],
+        note: "Harga land tour belum termasuk tiket pesawat internasional, tipping guide/driver, dan pengeluaran pribadi."
+      },
+      {
+        title: "5D4N Vietnam Hanoi - Ha Long Bay",
+        cat: "private",
+        badge: "Private Tour",
+        duration: "5 Hari 4 Malam • Private Tour Vietnam",
+        price: "Rp 5.850.000",
+        desc: "Nikmati perjalanan privat ke Vietnam utara dengan waktu yang lebih leluasa untuk keluarga, pasangan, atau grup kecil.",
+        img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Private transport & tour guide khusus rombongan Anda",
+          "Akomodasi hotel pilihan di Hanoi",
+          "Cruise wisata Ha Long Bay sesuai jadwal",
+          "Tiket masuk destinasi wisata utama",
+          "Air mineral harian selama perjalanan"
+        ],
+        itinerary: [
+          "Hari 1: Penjemputan di Hanoi & jalan santai di Old Quarter",
+          "Hari 2: Eksplorasi Ha Long Bay & pemandangan pulau kapur",
+          "Hari 3: Wisata budaya & kuliner khas Hanoi",
+          "Hari 4: Waktu bebas / belanja oleh-oleh",
+          "Hari 5: Pengantaran ke bandara kepulangan"
+        ],
+        note: "Jadwal dan tempo perjalanan dapat disesuaikan dengan kebutuhan grup privat Anda."
+      },
+      {
+        title: "5D4N Hong Kong - Macau - Shenzhen",
+        cat: "open",
+        badge: "Open Trip",
+        duration: "5 Hari 4 Malam • Multi-Destinasi Asia",
+        price: "Rp 7.200.000",
+        desc: "Jelajahi tiga kota ikonik sekaligus dalam satu perjalanan: Hong Kong, Macau, dan Shenzhen.",
+        img: "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Hotel sesuai program perjalanan",
+          "Transportasi darat & feri/penyeberangan antar kota",
+          "Tiket masuk objek wisata utama dalam itinerary",
+          "Pendampingan tour leader / guide"
+        ],
+        itinerary: [
+          "Hari 1: Tiba di Hong Kong & city tour kawasan ikonik",
+          "Hari 2: Victoria Peak / Avenue of Stars & spot foto kota",
+          "Hari 3: Perjalanan ke Macau & kawasan bersejarah",
+          "Hari 4: Lanjut ke Shenzhen & wisata belanja",
+          "Hari 5: Kembali ke Hong Kong & kepulangan"
+        ],
+        note: "Pastikan masa berlaku paspor minimal 6 bulan saat keberangkatan dan cek ketentuan dokumen/visa yang berlaku."
+      },
+      {
+        title: "3D2N Eksplorasi Brunei Darussalam",
+        cat: "private",
+        badge: "Private Tour",
+        duration: "3 Hari 2 Malam • Private Tour Brunei",
+        price: "Rp 3.950.000",
+        desc: "Perjalanan singkat yang tenang dan ramah keluarga ke Bandar Seri Begawan dengan nuansa budaya Melayu Islam Beraja.",
+        img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Hotel nyaman di Bandar Seri Begawan",
+          "Transportasi privat & driver/guide",
+          "Kunjungan ke masjid ikonik & kampung air",
+          "Air mineral selama perjalanan"
+        ],
+        itinerary: [
+          "Hari 1: Tiba di Brunei, check-in & city tour sore",
+          "Hari 2: Kunjungan Masjid Omar Ali Saifuddien, Jame' Asr & Kampung Ayer",
+          "Hari 3: Belanja oleh-oleh & transfer ke bandara"
+        ],
+        note: "Cocok untuk liburan keluarga singkat dengan ritme santai."
+      },
+      {
+        title: "4D3N Corporate Gathering Bali / Bandung",
+        cat: "corporate",
+        badge: "Corporate",
+        duration: "4 Hari 3 Malam • Outing & Gathering Perusahaan",
+        price: "Rp 2.750.000",
+        desc: "Paket perjalanan khusus kantor, instansi, atau komunitas untuk memperkuat kekompakan tim sekaligus rekreasi.",
+        img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Akomodasi hotel/resort untuk rombongan",
+          "Bus pariwisata / armada sesuai jumlah peserta",
+          "Sesi fun games / team building & gala dinner (opsional sesuai paket)",
+          "Koordinasi teknis perjalanan oleh tim DealTiket"
+        ],
+        itinerary: [
+          "Hari 1: Kedatangan rombongan, check-in & wisata awal",
+          "Hari 2: Agenda utama gathering / fun team building & makan malam bersama",
+          "Hari 3: Wisata destinasi favorit & belanja oleh-oleh",
+          "Hari 4: Check-out & pengantaran kepulangan"
+        ],
+        note: "Susunan acara, kelas hotel, dan kebutuhan dokumentasi/MC dapat disesuaikan dengan budget perusahaan."
+      },
+      {
+        title: "7D6N Luxury Australia & New Zealand",
+        cat: "luxury",
+        badge: "Luxury Trip",
+        duration: "7 Hari 6 Malam • Perjalanan Eksklusif",
+        price: "Rp 24.500.000",
+        desc: "Rangkaian perjalanan premium dengan kenyamanan ekstra, pilihan akomodasi kelas atas, dan pengalaman wisata pilihan.",
+        img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80",
+        includes: [
+          "Akomodasi hotel bintang 5 / pilihan premium",
+          "Transportasi nyaman sesuai rute perjalanan",
+          "Tiket masuk objek wisata unggulan",
+          "Pendampingan perjalanan eksklusif"
+        ],
+        itinerary: [
+          "Hari 1–2: Kedatangan, landmark kota & panorama pesisir",
+          "Hari 3–4: Eksplorasi alam & atraksi unggulan destinasi",
+          "Hari 5–6: Agenda santai, kuliner & belanja premium",
+          "Hari 7: Pengantaran ke bandara kepulangan"
+        ],
+        note: "Harga estimasi menyesuaikan musim keberangkatan, kurs, dan ketersediaan akomodasi/penerbangan."
+      }
     ];
 
     let selectedItem = "", selectedPrice = "";
 
+    function getFilteredTours(filter) {
+      return filter === 'all' ? tours : tours.filter(t => t.cat === filter);
+    }
+
     function renderTours(filter = 'all') {
       const grid = document.getElementById('tour-grid');
-      const filtered = filter === 'all' ? tours : tours.filter(t => t.cat === filter);
+      const filtered = getFilteredTours(filter);
       grid.innerHTML = filtered.map((t, idx) => `
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <div class="relative h-48">
+          <div class="relative h-48 cursor-pointer" onclick="openTourDetail('${filter}', ${idx})">
             <img src="${t.img}" alt="${t.title}" class="w-full h-full object-cover" />
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-dark/90 text-white text-xs font-bold">${t.badge}</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
-              <h3 class="font-extrabold text-lg text-slate-900 mb-2">${t.title}</h3>
+              <h3 class="font-extrabold text-lg text-slate-900 mb-2 cursor-pointer hover:text-brand-blue transition" onclick="openTourDetail('${filter}', ${idx})">${t.title}</h3>
               <p class="text-xs text-slate-500 leading-relaxed mb-4">${t.desc}</p>
             </div>
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
               <div>
                 <span class="text-[11px] text-slate-400 block">Mulai dari</span>
                 <span class="text-base font-extrabold text-brand-orange">${t.price}</span>
               </div>
-              <button onclick="openTourByIndex('${filter}', ${idx})" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Detail & Pesan</button>
+              <div class="flex items-center gap-2">
+                <button onclick="openTourDetail('${filter}', ${idx})" class="px-3 py-2 rounded-xl border border-brand-blue text-brand-blue hover:bg-brand-light text-xs font-bold transition">Lihat Detail</button>
+                <button onclick="openTourBooking('${filter}', ${idx})" class="px-3.5 py-2 rounded-xl bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
+              </div>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function openTourByIndex(filter, idx) {
-      const filtered = filter === 'all' ? tours : tours.filter(t => t.cat === filter);
-      const t = filtered[idx];
-      if (t) openBooking(t.title, t.price, t.desc);
+    function openTourDetail(filter, idx) {
+      const t = getFilteredTours(filter)[idx];
+      if (!t) return;
+
+      document.getElementById('detail-img').src = t.img;
+      document.getElementById('detail-img').alt = t.title;
+      document.getElementById('detail-badge').textContent = t.badge;
+      document.getElementById('detail-title').textContent = t.title;
+      document.getElementById('detail-duration').textContent = t.duration;
+      document.getElementById('detail-price').textContent = t.price;
+      document.getElementById('detail-desc').textContent = t.desc;
+
+      document.getElementById('detail-includes').innerHTML = t.includes
+        .map(item => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-green-600 mt-0.5"></i><span>${item}</span></li>`)
+        .join('');
+
+      document.getElementById('detail-itinerary').innerHTML = t.itinerary
+        .map(day => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-orange mt-1.5 shrink-0"></span><span>${day}</span></li>`)
+        .join('');
+
+      document.getElementById('detail-note-box').innerHTML = `<strong>Catatan:</strong> ${t.note}`;
+
+      const bookBtn = document.getElementById('detail-book-btn');
+      bookBtn.onclick = function () {
+        closeTourDetail();
+        openBooking(t.title, t.price, `${t.duration} — ${t.desc}`);
+      };
+
+      document.getElementById('tour-detail-modal').classList.remove('hidden');
+    }
+
+    function closeTourDetail() {
+      document.getElementById('tour-detail-modal').classList.add('hidden');
+    }
+
+    function openTourBooking(filter, idx) {
+      const t = getFilteredTours(filter)[idx];
+      if (t) openBooking(t.title, t.price, `${t.duration} — ${t.desc}`);
     }
 
     function filterTours(cat, btn) {
