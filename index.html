@@ -57,7 +57,7 @@
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-700">
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
         <a href="#promo-tiket" class="hover:text-brand-blue transition">Promo Tiket</a>
         <a href="#paket-tour" class="hover:text-brand-blue transition">Paket Tour</a>
         <a href="#layanan" class="hover:text-brand-blue transition">Layanan Lainnya</a>
@@ -65,11 +65,26 @@
         <a href="#kontak" class="hover:text-brand-blue transition">Kontak</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="https://wa.me/62088210029657?text=Halo%20DealTiket,%20saya%20ingin%20tanya%20promo%20tiket%20%26%20tour" target="_blank" class="px-4 py-2.5 text-sm font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl shadow-md shadow-orange-500/20 transition flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openResellerModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-brand-blue bg-brand-light hover:bg-blue-100 rounded-xl transition">
+          <i class="fa-solid fa-user-tie"></i> Portal Reseller
+        </button>
+        <a href="https://wa.me/62088210029657?text=Halo%20DealTiket,%20saya%20ingin%20tanya%20promo%20tiket%20%26%20tour" target="_blank" class="px-4 py-2.5 text-xs sm:text-sm font-bold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-xl shadow-md shadow-orange-500/20 transition flex items-center gap-2">
           <i class="fa-brands fa-whatsapp text-base"></i> Chat CS
         </a>
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 text-sm font-semibold text-slate-700">
+      <a href="#promo-tiket" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blue">Promo Tiket</a>
+      <a href="#paket-tour" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blue">Paket Tour</a>
+      <a href="#layanan" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blue">Layanan Lainnya</a>
+      <a href="#tentang" onclick="toggleMobileMenu()" class="block py-2 hover:text-brand-blue">Tentang Kami</a>
+      <button onclick="toggleMobileMenu(); openResellerModal();" class="w-full text-left py-2 text-brand-blue font-bold">Portal Reseller / Mitra</button>
     </div>
   </header>
 
@@ -93,16 +108,16 @@
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-24 relative z-20">
     <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
       <div class="flex border-b border-slate-100 bg-slate-50/70 overflow-x-auto">
-        <button onclick="switchTab('flight')" id="tab-flight" class="tab-btn active flex items-center gap-2.5 px-6 py-4 text-sm font-bold text-brand-blue border-b-2 border-brand-orange bg-white whitespace-nowrap">
+        <button onclick="switchTab('flight')" id="tab-flight" class="flex items-center gap-2.5 px-6 py-4 text-sm font-bold text-brand-blue border-b-2 border-brand-orange bg-white whitespace-nowrap">
           <i class="fa-solid fa-plane text-brand-orange"></i> Tiket Pesawat
         </button>
-        <button onclick="switchTab('tour')" id="tab-tour" class="tab-btn flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
+        <button onclick="switchTab('tour')" id="tab-tour" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
           <i class="fa-solid fa-map-location-dot"></i> Paket Tour
         </button>
-        <button onclick="switchTab('hotel')" id="tab-hotel" class="tab-btn flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
+        <button onclick="switchTab('hotel')" id="tab-hotel" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
           <i class="fa-solid fa-hotel"></i> Hotel & Villa
         </button>
-        <button onclick="switchTab('car')" id="tab-car" class="tab-btn flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
+        <button onclick="switchTab('car')" id="tab-car" class="flex items-center gap-2.5 px-6 py-4 text-sm font-semibold text-slate-500 hover:text-brand-blue whitespace-nowrap">
           <i class="fa-solid fa-car"></i> Sewa Mobil
         </button>
       </div>
@@ -238,7 +253,7 @@
             <span class="text-[11px] text-slate-400 block">Mulai dari</span>
             <span class="text-lg font-extrabold text-brand-orange">Rp 1.350.000</span>
           </div>
-          <button onclick="openBooking('Tiket PP Jakarta - Singapura', 'Rp 1.350.000')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
+          <button onclick="openBooking('Tiket PP Jakarta - Singapura', 'Rp 1.350.000', 'Penerbangan pulang-pergi rute Jakarta (CGK) - Singapura (SIN). Tersedia pilihan keberangkatan dari Bandung, Palembang & Pekanbaru.')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
         </div>
       </div>
 
@@ -254,7 +269,7 @@
             <span class="text-[11px] text-slate-400 block">Mulai dari</span>
             <span class="text-lg font-extrabold text-brand-orange">Rp 1.190.000</span>
           </div>
-          <button onclick="openBooking('Tiket PP Padang - Kuala Lumpur', 'Rp 1.190.000')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
+          <button onclick="openBooking('Tiket PP Padang - Kuala Lumpur', 'Rp 1.190.000', 'Penerbangan pulang-pergi Padang (PDG) - Kuala Lumpur (KUL). Tersedia juga opsi keberangkatan dari Jakarta, Bandung & Pekanbaru.')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
         </div>
       </div>
 
@@ -270,7 +285,7 @@
             <span class="text-[11px] text-slate-400 block">Mulai dari</span>
             <span class="text-lg font-extrabold text-brand-orange">Rp 1.480.000</span>
           </div>
-          <button onclick="openBooking('Tiket PP Jakarta/Bandung - Bali', 'Rp 1.480.000')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
+          <button onclick="openBooking('Tiket PP Jakarta/Bandung - Bali', 'Rp 1.480.000', 'Tiket pulang-pergi rute domestik menuju Denpasar Bali (DPS) termasuk bagasi kabin 7 kg dan pilihan jadwal fleksibel.')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
         </div>
       </div>
 
@@ -286,7 +301,7 @@
             <span class="text-[11px] text-slate-400 block">Mulai dari</span>
             <span class="text-lg font-extrabold text-brand-orange">Rp 2.450.000</span>
           </div>
-          <button onclick="openBooking('Tiket PP Jakarta - Bangkok', 'Rp 2.450.000')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
+          <button onclick="openBooking('Tiket PP Jakarta - Bangkok', 'Rp 2.450.000', 'Tiket pesawat pulang-pergi Jakarta - Bangkok (DMK/BKK) dengan pilihan maskapai direct maupun transit hemat.')" class="px-3.5 py-2 rounded-lg bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Pesan</button>
         </div>
       </div>
     </div>
@@ -300,49 +315,69 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Paket Tour & Land Tour Pilihan</h2>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="filterTours('all', event)" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-brand-blue text-white">Semua</button>
-        <button onclick="filterTours('open', event)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue">Open Trip</button>
-        <button onclick="filterTours('private', event)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue">Private Tour</button>
-        <button onclick="filterTours('corporate', event)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue">Corporate</button>
-        <button onclick="filterTours('luxury', event)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue">Luxury</button>
+        <button onclick="filterTours('all', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-brand-blue text-white transition">Semua</button>
+        <button onclick="filterTours('open', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue transition">Open Trip</button>
+        <button onclick="filterTours('private', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue transition">Private Tour</button>
+        <button onclick="filterTours('corporate', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue transition">Corporate</button>
+        <button onclick="filterTours('luxury', this)" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:border-brand-blue transition">Luxury</button>
       </div>
     </div>
 
     <div id="tour-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
   </section>
 
-  <!-- Layanan Lainnya -->
+  <!-- Layanan Lainnya (Semua Kartu Interaktif & Bisa Diklik) -->
   <section id="layanan" class="bg-white border-y border-slate-200/80 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-extrabold uppercase tracking-wider text-brand-orange">One-Stop Travel Solution</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Layanan Lengkap DealTiket</h2>
+        <p class="text-sm text-slate-500 mt-2">Klik salah satu layanan di bawah ini untuk cek tarif atau mengajukan pemesanan langsung.</p>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-blue flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-hotel"></i></div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Reservasi Hotel</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Booking hotel berbintang hingga resort domestik & mancanegara.</p>
+        <div onclick="openBooking('Reservasi Hotel & Villa', 'Sesuai Pilihan Hotel & Tanggal', 'Booking hotel bintang 3 hingga bintang 5, resort, dan villa di seluruh Indonesia maupun mancanegara dengan harga korporat DealTiket.')" class="cursor-pointer group p-6 rounded-2xl bg-slate-50 hover:bg-brand-light border border-slate-100 hover:border-brand-blue/30 transition flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-light group-hover:bg-brand-blue text-brand-blue group-hover:text-white flex items-center justify-center text-lg mb-4 transition"><i class="fa-solid fa-hotel"></i></div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Reservasi Hotel</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Booking hotel berbintang hingga resort domestik & mancanegara.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-blue group-hover:text-brand-orange flex items-center gap-1">Cek Tarif Hotel <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-blue flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-van-shuttle"></i></div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Sewa Mobil & Bus</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Layanan antar-jemput bandara, city car, HiAce, hingga bus pariwisata.</p>
+
+        <div onclick="openBooking('Sewa Mobil & Bus Pariwisata', 'Mulai Rp 550.000 / hari', 'Tersedia layanan antar-jemput bandara, city car (Avanza/Innova), Toyota HiAce Commuter/Premio, serta Medium & Big Bus Pariwisata dengan driver berpengalaman.')" class="cursor-pointer group p-6 rounded-2xl bg-slate-50 hover:bg-brand-light border border-slate-100 hover:border-brand-blue/30 transition flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-light group-hover:bg-brand-blue text-brand-blue group-hover:text-white flex items-center justify-center text-lg mb-4 transition"><i class="fa-solid fa-van-shuttle"></i></div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Sewa Mobil & Bus</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Layanan antar-jemput bandara, city car, HiAce, hingga bus pariwisata.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-blue group-hover:text-brand-orange flex items-center gap-1">Pesan Armada <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-blue flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-ticket"></i></div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Atraksi Wisata</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Tiket masuk theme park & wisata populer tanpa antre panjang.</p>
+
+        <div onclick="openBooking('Tiket Atraksi & Theme Park', 'Harga Promo E-Ticket', 'Pemesanan e-ticket resmi Universal Studios Singapore, Disneyland Hong Kong, Gardens by the Bay, Safari World Bangkok, dan atraksi wisata lainnya tanpa antre loket.')" class="cursor-pointer group p-6 rounded-2xl bg-slate-50 hover:bg-brand-light border border-slate-100 hover:border-brand-blue/30 transition flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-light group-hover:bg-brand-blue text-brand-blue group-hover:text-white flex items-center justify-center text-lg mb-4 transition"><i class="fa-solid fa-ticket"></i></div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Atraksi Wisata</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Tiket masuk theme park & wisata populer tanpa antre panjang.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-blue group-hover:text-brand-orange flex items-center gap-1">Beli E-Ticket <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
-          <div class="w-11 h-11 rounded-xl bg-brand-light text-brand-blue flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-passport"></i></div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Bantuan Visa</h3>
-          <p class="text-xs text-slate-500 leading-relaxed">Konsultasi dan pengurusan visa wisata maupun bisnis berbagai negara.</p>
+
+        <div onclick="openBooking('Pengurusan & Konsultasi Visa', 'Sesuai Negara Tujuan', 'Layanan pendampingan dokumen, pengisian formulir, jadwal biometrik, dan pengurusan visa wisata maupun bisnis untuk Jepang, Korea, Schengen, Australia, China, dan lainnya.')" class="cursor-pointer group p-6 rounded-2xl bg-slate-50 hover:bg-brand-light border border-slate-100 hover:border-brand-blue/30 transition flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-light group-hover:bg-brand-blue text-brand-blue group-hover:text-white flex items-center justify-center text-lg mb-4 transition"><i class="fa-solid fa-passport"></i></div>
+            <h3 class="font-bold text-slate-900 mb-1.5">Bantuan Visa</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Konsultasi dan pengurusan visa wisata maupun bisnis berbagai negara.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-blue group-hover:text-brand-orange flex items-center gap-1">Ajukan Visa <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
         </div>
-        <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-dark text-white">
-          <div class="w-11 h-11 rounded-xl bg-white/15 text-brand-orange flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-handshake"></i></div>
-          <h3 class="font-bold mb-1.5">Program Reseller</h3>
-          <p class="text-xs text-blue-100 leading-relaxed">Gabung menjadi mitra agen perjalanan DealTiket dengan komisi menarik.</p>
+
+        <div onclick="openResellerModal()" class="cursor-pointer group p-6 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-dark hover:from-brand-dark hover:to-brand-blue text-white transition flex flex-col justify-between shadow-md">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-white/15 text-brand-orange flex items-center justify-center text-lg mb-4"><i class="fa-solid fa-handshake"></i></div>
+            <h3 class="font-bold mb-1.5">Program Reseller</h3>
+            <p class="text-xs text-blue-100 leading-relaxed mb-4">Gabung menjadi mitra agen perjalanan DealTiket dengan komisi menarik.</p>
+          </div>
+          <span class="text-xs font-bold text-brand-orange flex items-center gap-1">Daftar Mitra Sekarang <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
         </div>
       </div>
     </div>
@@ -404,10 +439,10 @@
       <div>
         <h4 class="font-bold text-white text-sm mb-3">Destinasi Populer</h4>
         <ul class="space-y-2 text-xs text-blue-200">
-          <li>Singapura & Kuala Lumpur</li>
-          <li>Thailand & Vietnam</li>
-          <li>Hong Kong & Brunei Darussalam</li>
-          <li>Bali, Australia & New Zealand</li>
+          <li><a href="#promo-tiket" class="hover:text-brand-orange transition">Singapura & Kuala Lumpur</a></li>
+          <li><a href="#paket-tour" class="hover:text-brand-orange transition">Thailand & Vietnam</a></li>
+          <li><a href="#paket-tour" class="hover:text-brand-orange transition">Hong Kong & Brunei Darussalam</a></li>
+          <li><a href="#paket-tour" class="hover:text-brand-orange transition">Bali, Australia & New Zealand</a></li>
         </ul>
       </div>
       <div>
@@ -423,23 +458,59 @@
     </div>
   </footer>
 
-  <!-- Modal Pemesanan -->
+  <!-- Modal Pemesanan & Detail Layanan -->
   <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-lg text-slate-900">Form Pemesanan Cepat</h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h3 class="font-extrabold text-lg text-slate-900">Detail & Pemesanan Cepat</h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
-      <div class="p-3.5 rounded-xl bg-brand-light mb-4">
-        <p id="modal-item" class="font-bold text-sm text-brand-dark"></p>
-        <p id="modal-price" class="text-xs font-extrabold text-brand-orange mt-0.5"></p>
+      <div class="p-4 rounded-xl bg-brand-light mb-4">
+        <p id="modal-item" class="font-extrabold text-sm text-brand-dark"></p>
+        <p id="modal-price" class="text-xs font-extrabold text-brand-orange mt-1"></p>
+        <p id="modal-desc" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
       </div>
       <div class="space-y-3">
-        <input type="text" id="cust-name" placeholder="Nama Lengkap Pemesan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-        <input type="number" id="cust-pax" placeholder="Jumlah Peserta / Penumpang" value="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
-        <input type="date" id="cust-date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Nama Lengkap</label>
+          <input type="text" id="cust-name" placeholder="Masukkan nama pemesan" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Jumlah Peserta / Unit</label>
+            <input type="number" id="cust-pax" value="2" min="1" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Rencana Tanggal</label>
+            <input type="date" id="cust-date" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="cust-note" placeholder="Contoh: Kota asal, tipe kamar, negara visa..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        </div>
         <button onclick="sendWhatsAppOrder()" class="w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
           <i class="fa-brands fa-whatsapp text-base"></i> Lanjutkan ke WhatsApp CS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Program Reseller -->
+  <div id="reseller-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-extrabold text-lg text-slate-900">Program Mitra Reseller DealTiket</h3>
+        <button onclick="closeResellerModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed mb-4">
+        Dapatkan akses harga agen untuk tiket pesawat domestik & internasional, paket tour, dan voucher hotel dengan dukungan penuh tim PT DealTiket Internasional.
+      </p>
+      <div class="space-y-3">
+        <input type="text" id="reseller-name" placeholder="Nama Lengkap / Nama Usaha Travel" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <input type="text" id="reseller-city" placeholder="Kota Domisili" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm" />
+        <button onclick="sendResellerWhatsApp()" class="w-full py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-base"></i> Daftar Mitra via WhatsApp
         </button>
       </div>
     </div>
@@ -449,12 +520,12 @@
     const WA_NUMBER = "62088210029657";
 
     const tours = [
-      { title: "4D3N Bangkok - Pattaya Land Tour", cat: "open", badge: "Open Trip", price: "Rp 3.490.000", desc: "Termasuk hotel bintang 3, makan sesuai jadwal, transportasi wisata & tour guide berbahasa Indonesia.", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" },
-      { title: "5D4N Vietnam Hanoi - Ha Long Bay", cat: "private", badge: "Private Tour", price: "Rp 5.850.000", desc: "Cruise Ha Long Bay, eksplorasi Old Quarter Hanoi, private transport & fleksibel jadwal keluarga.", img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" },
-      { title: "5D4N Hong Kong - Macau - Shenzhen", cat: "open", badge: "Open Trip", price: "Rp 7.200.000", desc: "Kunjungi Victoria Peak, Disneyland (opsional), Ruins of St. Paul & belanja di Shenzhen.", img: "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80" },
-      { title: "3D2N Eksplorasi Brunei Darussalam", cat: "private", badge: "Private Tour", price: "Rp 3.950.000", desc: "Wisata halal ramah keluarga mengunjungi Masjid Omar Ali Saifuddien & Kampung Ayer.", img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" },
-      { title: "4D3N Corporate Gathering Bali / Bandung", cat: "corporate", badge: "Corporate", price: "Rp 2.750.000", desc: "Paket outing perusahaan lengkap dengan gala dinner, team building, dokumentasi & bus pariwisata.", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" },
-      { title: "7D6N Luxury Australia & New Zealand", cat: "luxury", badge: "Luxury Trip", price: "Rp 24.500.000", desc: "Akomodasi hotel bintang 5, penerbangan full-service & itinerary eksklusif Sydney - Queenstown.", img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80" }
+      { title: "4D3N Bangkok - Pattaya Land Tour", cat: "open", badge: "Open Trip", price: "Rp 3.490.000", desc: "Termasuk hotel bintang 3, makan sesuai jadwal, transportasi wisata AC, tiket masuk objek wisata & tour guide berbahasa Indonesia.", img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" },
+      { title: "5D4N Vietnam Hanoi - Ha Long Bay", cat: "private", badge: "Private Tour", price: "Rp 5.850.000", desc: "Day cruise Ha Long Bay, eksplorasi Old Quarter Hanoi, private transport & jadwal fleksibel untuk keluarga maupun rombongan kecil.", img: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" },
+      { title: "5D4N Hong Kong - Macau - Shenzhen", cat: "open", badge: "Open Trip", price: "Rp 7.200.000", desc: "Kunjungi Victoria Peak, Disneyland (opsional), Ruins of St. Paul Macau & wisata belanja di Shenzhen.", img: "https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80" },
+      { title: "3D2N Eksplorasi Brunei Darussalam", cat: "private", badge: "Private Tour", price: "Rp 3.950.000", desc: "Wisata halal ramah keluarga mengunjungi Masjid Omar Ali Saifuddien, Jame' Asr Hassanil Bolkiah & Kampung Ayer.", img: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" },
+      { title: "4D3N Corporate Gathering Bali / Bandung", cat: "corporate", badge: "Corporate", price: "Rp 2.750.000", desc: "Paket outing perusahaan lengkap dengan hotel, gala dinner, fun team building, dokumentasi & bus pariwisata.", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" },
+      { title: "7D6N Luxury Australia & New Zealand", cat: "luxury", badge: "Luxury Trip", price: "Rp 24.500.000", desc: "Akomodasi hotel bintang 5, penerbangan full-service & itinerary eksklusif Sydney Opera House hingga Queenstown.", img: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80" }
     ];
 
     let selectedItem = "", selectedPrice = "";
@@ -462,7 +533,7 @@
     function renderTours(filter = 'all') {
       const grid = document.getElementById('tour-grid');
       const filtered = filter === 'all' ? tours : tours.filter(t => t.cat === filter);
-      grid.innerHTML = filtered.map(t => `
+      grid.innerHTML = filtered.map((t, idx) => `
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="relative h-48">
             <img src="${t.img}" alt="${t.title}" class="w-full h-full object-cover" />
@@ -478,21 +549,27 @@
                 <span class="text-[11px] text-slate-400 block">Mulai dari</span>
                 <span class="text-base font-extrabold text-brand-orange">${t.price}</span>
               </div>
-              <button onclick="openBooking('${t.title}', '${t.price}')" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Detail & Pesan</button>
+              <button onclick="openTourByIndex('${filter}', ${idx})" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold transition">Detail & Pesan</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function filterTours(cat, e) {
+    function openTourByIndex(filter, idx) {
+      const filtered = filter === 'all' ? tours : tours.filter(t => t.cat === filter);
+      const t = filtered[idx];
+      if (t) openBooking(t.title, t.price, t.desc);
+    }
+
+    function filterTours(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => {
         b.classList.remove('bg-brand-blue', 'text-white');
         b.classList.add('bg-white', 'text-slate-600');
       });
-      if (e && e.target) {
-        e.target.classList.remove('bg-white', 'text-slate-600');
-        e.target.classList.add('bg-brand-blue', 'text-white');
+      if (btn) {
+        btn.classList.remove('bg-white', 'text-slate-600');
+        btn.classList.add('bg-brand-blue', 'text-white');
       }
       renderTours(cat);
     }
@@ -516,9 +593,9 @@
       if (type === 'Tiket Pesawat') {
         summary = `${document.getElementById('flight-origin').value} → ${document.getElementById('flight-dest').value} (${document.getElementById('flight-date').value || 'Tanggal Fleksibel'})`;
       } else if (type === 'Paket Tour') {
-        summary = `${document.getElementById('tour-dest').value} — ${document.getElementById('tour-type').value}`;
+        summary = `${document.getElementById('tour-dest').value} — ${document.getElementById('tour-type').value} (${document.getElementById('tour-month').value || 'Bulan Fleksibel'})`;
       } else if (type === 'Hotel') {
-        summary = `Hotel di ${document.getElementById('hotel-city').value || 'Destinasi Pilihan'}`;
+        summary = `Hotel di ${document.getElementById('hotel-city').value || 'Destinasi Pilihan'} (Check-in: ${document.getElementById('hotel-date').value || 'Fleksibel'})`;
       } else {
         summary = `Sewa ${document.getElementById('car-type').value} di ${document.getElementById('car-city').value}`;
       }
@@ -527,11 +604,12 @@
       document.getElementById('search-result').classList.remove('hidden');
     }
 
-    function openBooking(item, price) {
+    function openBooking(item, price, desc = '') {
       selectedItem = item;
       selectedPrice = price;
       document.getElementById('modal-item').textContent = item;
       document.getElementById('modal-price').textContent = 'Estimasi Harga: ' + price;
+      document.getElementById('modal-desc').textContent = desc;
       document.getElementById('booking-modal').classList.remove('hidden');
     }
 
@@ -543,8 +621,28 @@
       const name = document.getElementById('cust-name').value || 'Calon Pelanggan';
       const pax = document.getElementById('cust-pax').value || '1';
       const date = document.getElementById('cust-date').value || 'Fleksibel';
-      const msg = `Halo DealTiket, saya ingin memesan:\n- Layanan: ${selectedItem}\n- Estimasi Harga: ${selectedPrice}\n- Nama: ${name}\n- Jumlah Peserta: ${pax} orang\n- Tanggal: ${date}`;
+      const note = document.getElementById('cust-note').value || '-';
+      const msg = `Halo DealTiket, saya ingin memesan:\n- Layanan: ${selectedItem}\n- Estimasi Harga: ${selectedPrice}\n- Nama: ${name}\n- Jumlah: ${pax}\n- Tanggal: ${date}\n- Catatan: ${note}`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openResellerModal() {
+      document.getElementById('reseller-modal').classList.remove('hidden');
+    }
+
+    function closeResellerModal() {
+      document.getElementById('reseller-modal').classList.add('hidden');
+    }
+
+    function sendResellerWhatsApp() {
+      const name = document.getElementById('reseller-name').value || 'Calon Mitra';
+      const city = document.getElementById('reseller-city').value || '-';
+      const msg = `Halo DealTiket, saya tertarik bergabung di Program Reseller:\n- Nama / Usaha: ${name}\n- Kota: ${city}`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
     }
 
     renderTours();
