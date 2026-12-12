@@ -99,43 +99,29 @@
     </div>
   </header>
 
-  <!-- Hero Section dengan Foto Staf Resmi & Keluarga Open Trip -->
-  <section class="relative bg-gradient-to-br from-brand-dark via-brand-blue to-[#0E64B5] text-white pt-12 pb-32 sm:pb-36 overflow-hidden">
+  <!-- Hero Section dengan Foto Staf Resmi & Keluarga Open Trip sebagai Background Penuh -->
+  <section class="relative bg-brand-dark text-white pt-14 pb-36 sm:pb-40 overflow-hidden min-h-[440px] sm:min-h-[500px] flex items-center">
     <img
       id="hero-bg-img"
       src="hero-opentrip.jpg.jpeg"
       alt="Staf resmi DealTiket berbaju putih bersama keluarga yang sedang liburan open trip di pantai"
-      class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+      class="absolute inset-0 w-full h-full object-cover object-center"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-blue/75 to-brand-dark/55"></div>
+    <!-- Gradasi halus: sisi kiri lebih gelap agar teks terbaca jelas, sisi kanan lebih terbuka agar foto staf & keluarga terlihat -->
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-blue/65 to-brand-dark/20"></div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-7 text-center lg:text-left">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="max-w-2xl text-center lg:text-left">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold mb-5 backdrop-blur-xs">
           <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
           Open Trip & Promo Tiket Terpercaya DealTiket
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4 drop-shadow-sm">
           Terbang Lebih Hemat & Jelajahi Dunia Bersama <span class="text-brand-orange">DealTiket</span>
         </h1>
-        <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-6 max-w-2xl mx-auto lg:mx-0">
+        <p class="text-blue-50 text-base sm:text-lg leading-relaxed mb-6 drop-shadow-xs">
           Booking tiket pesawat promo dan paket open trip keluarga bersama tim resmi kami. Klik paket tour atau rute promo di bawah untuk hitung total pax otomatis dan pesan ke WhatsApp.
         </p>
-      </div>
-
-      <div class="lg:col-span-5">
-        <div class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl bg-brand-dark/60 backdrop-blur-xs">
-          <img
-            id="hero-card-img"
-            src="hero-opentrip.jpg.jpeg"
-            alt="Tim resmi DealTiket dan keluarga peserta open trip"
-            class="w-full h-64 sm:h-72 object-cover object-top"
-          />
-          <div class="px-4 py-3 bg-brand-dark/90 flex items-center justify-between text-xs">
-            <span class="font-bold text-white"><i class="fa-solid fa-users text-brand-orange mr-1.5"></i>Open Trip Keluarga & Tim Official DealTiket</span>
-            <span class="text-blue-200 font-semibold">Cikampek</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -589,15 +575,12 @@
         "hero-opentrip.png",
         "hero-opentrip.webp"
       ];
-      const fallbackUrl = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80";
       const bgEl = document.getElementById("hero-bg-img");
-      const cardEl = document.getElementById("hero-card-img");
 
       let idx = 0;
       function tryNext() {
         if (idx >= candidates.length) {
           if (bgEl) bgEl.style.display = "none";
-          if (cardEl) cardEl.src = fallbackUrl;
           return;
         }
         const candidate = candidates[idx++];
@@ -606,9 +589,6 @@
           if (bgEl) {
             bgEl.src = candidate;
             bgEl.style.display = "block";
-          }
-          if (cardEl) {
-            cardEl.src = candidate;
           }
         };
         tester.onerror = tryNext;
