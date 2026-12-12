@@ -33,38 +33,29 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 
   <!-- Navbar -->
-<!-- Navbar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      
-      <!-- Logo Teks & Ikon Terpisah yang Rapi (Tanpa Tulisan PT) -->
+
+      <!-- Logo DealTiket Sejajar Rapi (Tanpa Tulisan PT) -->
       <a href="#" class="inline-flex items-center select-none group shrink-0" aria-label="DealTiket">
-        <div class="relative inline-flex items-baseline font-extrabold text-[28px] sm:text-[32px] tracking-tight leading-none text-brand-maroon">
-          <span>DealT</span>
-          
-          <!-- Huruf 'i' kustom dengan titik oranye & lengkungan senyum di bawah 'ik' -->
-          <span class="relative inline-flex flex-col items-center mx-[1px]">
-            <!-- Titik huruf i -->
-            <span class="w-2 h-2 rounded-full bg-amber-500 mb-[3px]"></span>
-            <!-- Batang huruf i -->
-            <span class="w-[5.5px] h-[17px] sm:h-[19px] rounded-full bg-brand-maroon"></span>
-            
+        <div class="relative inline-flex items-center font-extrabold text-[28px] sm:text-[32px] tracking-tight leading-none text-brand-maroon py-2">
+          <span class="relative">
+            DealTiket
+
+            <!-- Titik Oranye di Atas Huruf 'i' -->
+            <span class="w-[6px] h-[6px] rounded-full bg-amber-500 absolute -top-[2px] left-[54.2%] pointer-events-none"></span>
+
+            <!-- Ikon Pesawat & Jejak Oranye di Atas Huruf 'ket' -->
+            <svg class="w-7 sm:w-8 h-5 absolute -top-4 left-[64%] pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 48 32" fill="none">
+              <path d="M1 14 L14 12 L17 16 L4 19 Z" fill="#F59E0B"/>
+              <path d="M6 20 L19 13 L17 6 L21 5 L27 11 L39 6 C42 5 43 7 41 10 L31 18 L33 27 L29 29 L24 20 L13 24 L12 29 L8 30 L8 23 L3 22 Z" fill="#7F0909"/>
+            </svg>
+
             <!-- Lengkungan Panah Senyum Oranye di Bawah 'ik' -->
-            <svg class="w-9 sm:w-10 h-3 text-amber-500 absolute -bottom-2.5 left-0 pointer-events-none" viewBox="0 0 44 14" fill="none">
+            <svg class="w-9 sm:w-10 h-3 text-amber-500 absolute -bottom-2.5 left-[51%] pointer-events-none" viewBox="0 0 44 14" fill="none">
               <path d="M3 3 C12 12, 28 12, 38 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
               <circle cx="3" cy="3" r="2.2" fill="currentColor"/>
               <path d="M33 2.5 L39 2.5 L38 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-
-          <span class="relative">
-            ket
-            <!-- Ikon Pesawat di Atas Huruf 'ke' -->
-            <svg class="w-7 sm:w-8 h-5 absolute -top-4 left-0.5 pointer-events-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 48 32" fill="none">
-              <!-- Jejak Ekor Oranye -->
-              <path d="M1 14 L14 12 L17 16 L4 19 Z" fill="#F59E0B"/>
-              <!-- Pesawat Merah Marun -->
-              <path d="M6 20 L19 13 L17 6 L21 5 L27 11 L39 6 C42 5 43 7 41 10 L31 18 L33 27 L29 29 L24 20 L13 24 L12 29 L8 30 L8 23 L3 22 Z" fill="#7F0909"/>
             </svg>
           </span>
 
@@ -112,7 +103,7 @@
   <section class="relative bg-gradient-to-br from-brand-dark via-brand-blue to-[#0E64B5] text-white pt-12 pb-32 sm:pb-36 overflow-hidden">
     <img
       id="hero-bg-img"
-      src="hero-opentrip.jpg"
+      src="hero-opentrip.jpg.jpeg"
       alt="Staf resmi DealTiket berbaju putih bersama keluarga yang sedang liburan open trip di pantai"
       class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
     />
@@ -136,7 +127,7 @@
         <div class="rounded-2xl overflow-hidden border-2 border-white/25 shadow-2xl bg-brand-dark/60 backdrop-blur-xs">
           <img
             id="hero-card-img"
-            src="hero-opentrip.jpg"
+            src="hero-opentrip.jpg.jpeg"
             alt="Tim resmi DealTiket dan keluarga peserta open trip"
             class="w-full h-64 sm:h-72 object-cover object-top"
           />
@@ -589,15 +580,14 @@
   <script>
     const WA_NUMBER = "62088210029657";
 
-    // Pengecekan otomatis file hero-opentrip dengan beberapa ekstensi umum
+    // Pengecekan otomatis file hero-opentrip dengan nama yang ada di repositori
     (function resolveHeroImage() {
       const candidates = [
+        "hero-opentrip.jpg.jpeg",
         "hero-opentrip.jpg",
         "hero-opentrip.jpeg",
         "hero-opentrip.png",
-        "hero-opentrip.webp",
-        "Hero-opentrip.jpg",
-        "hero.jpg"
+        "hero-opentrip.webp"
       ];
       const fallbackUrl = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80";
       const bgEl = document.getElementById("hero-bg-img");
